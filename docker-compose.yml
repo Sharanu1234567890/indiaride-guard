@@ -1,0 +1,113 @@
+version: '3.8'
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.1
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.1
+    depends_on:
+      - zookeeper
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    ports:
+      - "9092:9092"
+
+  rabbitmq:
+    image: rabbitmq:3.11-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  ride-mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ride_db
+      MYSQL_USER: root
+      MYSQL_PASSWORD: Sharnu@123
+      MYSQL_ROOT_PASSWORD: Sharanu@6362
+    ports:
+      - "3307:3306"
+    volumes:
+      - ride_mysql_data:/var/lib/mysql
+
+  driver-behavior-mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: driver_behavior_db
+      MYSQL_USER: root
+      MYSQL_PASSWORD: Sharanu@123
+      MYSQL_ROOT_PASSWORD: Sharanu@6362
+    ports:
+      - "3308:3306"
+    volumes:
+      - driver_behavior_mysql_data:/var/lib/mysql
+
+  audit-mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: audit_db
+      MYSQL_USER: root
+      MYSQL_PASSWORD: Sharanu@123
+      MYSQL_ROOT_PASSWORD: Shaarnu@6362
+    ports:
+      - "3309:3306"
+    volumes:
+      - audit_mysql_data:/var/lib/mysql
+
+  # Services (build locally)
+  ride-service:
+    build: ./ride_service
+    depends_on:
+      - kafka
+      - ride-mysql
+
+  driver-behavior-service:
+    build: ./driver_behavior_service
+    depends_on:
+      - kafka
+      - driver-behavior-mysql
+
+  route-intelligence-service:
+    build: ./route_intelligence_service
+    depends_on:
+      - kafka
+
+  fraud-ml-scoring-service:
+    build: ./fraud_ml_scoring_service
+    depends_on:
+      - kafka
+
+  fraud-decision-engine:
+    build: ./fraud_decision_engine
+    depends_on:
+      - kafka
+      - rabbitmq
+
+  notification-service:
+    build: ./notification_service
+    depends_on:
+      - rabbitmq
+
+  audit-service:
+    build: audit_service
+    depends_on:
+      - kafka
+      - audit-mysql
+
+  api-gateway:
+    build: ./api_gateway
+    depends_on:
+      - ride-service
+
+volumes:
+  ride_mysql_data:
+  driver_behavior_mysql_data:
+  audit_mysql_data:

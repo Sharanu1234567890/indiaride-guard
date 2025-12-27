@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/api_gateway/api_gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/ride_service/ride_service/pom.xml" />
+        <option value="$PROJECT_DIR$/audit_service/audit_service/pom.xml" />
+        <option value="$PROJECT_DIR$/notification_service/notification_service/pom.xml" />
+        <option value="$PROJECT_DIR$/fraud_decision_engine/fraud_decision_engine/pom.xml" />
+        <option value="$PROJECT_DIR$/driver-behavior-service/driver-behavior-service/pom.xml" />
+        <option value="$PROJECT_DIR$/fraud_ml_scoring_service/fraud_ml_scoring_service/pom.xml" />
+        <option value="$PROJECT_DIR$/route_intelligence_service/route_intelligence_service/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_23" default="true" project-jdk-name="23" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>

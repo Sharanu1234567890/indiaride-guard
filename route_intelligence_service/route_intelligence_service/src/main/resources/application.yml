@@ -1,0 +1,15 @@
+server:
+  port: 8083
+
+spring:
+  kafka:
+    bootstrap-servers: kafka:9092
+
+logging:
+  level:
+    com.indiaride.routeintelligence: DEBUG
+
+indiaride:
+  topic:
+    route:
+      deviation: indiaride.route.deviation

@@ -1,0 +1,21 @@
+server:
+  port: 8086
+
+spring:
+  rabbitmq:
+    host: rabbitmq
+    port: 5672
+    username: guest
+    password: guest
+
+logging:
+  level:
+    com.indiaride.notification: INFO
+
+indiaride:
+  rabbit:
+    exchange: indiaride.decisions.exchange
+    queue:
+      notify_warn: indiaride.notify.warn.queue
+      notify_block: indiaride.notify.block.queue
+      notify_allow: indiaride.notify.allow.queue

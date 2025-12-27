@@ -1,0 +1,25 @@
+server:
+  port: 8085
+
+spring:
+  kafka:
+    bootstrap-servers: kafka:9092
+  rabbitmq:
+    host: rabbitmq
+    port: 5672
+    username: guest
+    password: guest
+
+logging:
+  level:
+    com.indiaride.decision: INFO
+
+indiaride:
+  topic:
+    ml: indiaride.ml.score
+    behavior: indiaride.behavior.snapshot
+    route: indiaride.route.deviation
+    decision: indiaride.decision
+  rabbit:
+    exchange: indiaride.decisions.exchange
+    routingKeyPrefix: decision

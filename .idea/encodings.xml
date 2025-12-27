@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/api_gateway/api_gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/audit_service/audit_service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/driver_behavior_service/driver-behavior-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fraud_decision_engine/fraud_decision_engine/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fraud_ml_scoring_service/fraud_ml_scoring_service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/notification_service/notification_service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/ride_service/ride_service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/route_intelligence_service/route_intelligence_service/src/main/java" charset="UTF-8" />
+  </component>
+</project>

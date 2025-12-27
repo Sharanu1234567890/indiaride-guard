@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="ride_service" />
+        <module name="audit-service" />
+        <module name="notification_service" />
+        <module name="route_intelligence_service" />
+        <module name="api_gateway" />
+        <module name="fraud_ml_scoring_service" />
+        <module name="fraud-decision-engine" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="audit_service" target="17" />
+      <module name="driver-behavior-service" target="17" />
+      <module name="fraud_decision_engine" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="api_gateway" options="-parameters" />
+      <module name="audit-service" options="-parameters" />
+      <module name="audit_service" options="-parameters" />
+      <module name="driver-behavior-service" options="-parameters" />
+      <module name="fraud-decision-engine" options="-parameters" />
+      <module name="fraud_decision_engine" options="-parameters" />
+      <module name="fraud_ml_scoring_service" options="-parameters" />
+      <module name="notification_service" options="-parameters" />
+      <module name="ride_service" options="-parameters" />
+      <module name="route_intelligence_service" options="-parameters" />
+    </option>
+  </component>
+</project>
